@@ -1,3 +1,3 @@
 - Intro
   - [[Home]]
-  - [[Subject]]
+  - [[Concepts]]
