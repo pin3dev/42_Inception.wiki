@@ -13,4 +13,4 @@ To implement this project, it is essential to have solid knowledge in the follow
 * Installation and configuration of WordPress, MariaDB, and Nginx
 * Bash scripting
 
-   [*Next* ⏭️](https://github.com/yourproject/inception/wiki/Concepts). 
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Concepts). 
