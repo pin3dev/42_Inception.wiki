@@ -26,4 +26,4 @@ Inception's construction parameters and objectives are as follows:
 11. **Submit the project correctly** by ensuring all files are in the proper directories and that all dynamic memory allocations are correctly freed to avoid memory leaks.
 
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Home)  
-   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Concepts)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Remarks)  
