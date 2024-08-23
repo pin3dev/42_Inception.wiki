@@ -9,3 +9,6 @@
       - [[PHP-FPM]]
         - [[Integration Nginx & PHP-FPM]]
       - [Mariadb](Dockers#mariadb)
+    - [[Makefile]]
+    - [[.env]]
+
