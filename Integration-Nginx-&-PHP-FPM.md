@@ -126,7 +126,7 @@
 
       > 👉🏼 The project requirements specify that the volume directory should be located at `/home/login/data/` within the host. For this reason, the `.web` directory will be renamed to the required path later on.
 
-- **Test NGINX and PHP-FPM Interaction**
+    ### Test NGINX and PHP-FPM Interaction
     - Test the `web` volume created by creating an `index.html` and `index.php` file with the indicated contents below:
 
       ```html
