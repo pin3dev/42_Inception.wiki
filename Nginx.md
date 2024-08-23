@@ -31,7 +31,7 @@
     
        > 👉🏼 These are the minimum configurations for NGINX to run inside the container. We now need to test if NGINX is running correctly and if we can access it through the browser on our host/physical machine.
 
-      ### Testing initial config to nginx
+    ### Testing initial config to nginx
     - Execute the command that will create the NGINX container and start it, as described below, via the terminal:
 
       ```bash
