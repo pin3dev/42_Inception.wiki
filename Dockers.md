@@ -1,5 +1,6 @@
-## Build Inception
+# Build Inception
 
+## Nginx
 - **Initial Configuration for NGINX Container**
     - Create the *compose file* ***docker-compose.yml*** in the path described below via the terminal:
 
@@ -43,6 +44,8 @@
     <aside>
     👉🏼 Upon confirming the address with ENTER, the browser is expected to display a default NGINX welcome page, confirming that the test passed and that NGINX is now running in the container.
     </aside>
+
+## Wordpress
 
 - **Initial Configuration for PHP-FPM (FastCGI) Container**
     - Create the *Docker image configuration file* ***Dockerfile*** for WordPress in the path described below via the terminal, considering the current directory as the parent of `rootInception`:
@@ -287,6 +290,8 @@ tail", "-f", "/dev/null"]
     <aside>
     👉🏼 Upon confirming the address with ENTER, the browser is expected to display a default page with PHP-FPM information. Since the `.php` file will be prioritized by NGINX over `.html`, you can also test this priority by deleting the `index.php` file from the `.web/` directory and reloading the browser. If it now displays the content of `index.html`, everything is configured correctly.
     </aside>
+
+## Mariadb
 
 - **Initial Configuration for MariaDB Container**
     - Create the *Docker image configuration file* ***Dockerfile*** for MariaDB in the path described below via the terminal, considering the current directory as the parent of `rootInception`:
