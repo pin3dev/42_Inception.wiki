@@ -9,6 +9,7 @@
       - [[PHP-FPM]]
         - [[Integration Nginx & PHP-FPM]]
       - [[Mariadb]]
+      - [[Wordpress]]
     - [[Makefile]]
     - [[.env]]
 
