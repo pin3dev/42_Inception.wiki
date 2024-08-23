@@ -1,4 +1,4 @@
-## 🖥️ Understanding the Inception Project Architecture
+## 🖥️ Inception Project Architecture
 
 ### The Host: Your Virtual Machine (VM)
 
