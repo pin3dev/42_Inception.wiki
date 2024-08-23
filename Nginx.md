@@ -1,5 +1,5 @@
 ## Nginx Docker
-- **Initial Configuration for NGINX Container**
+- **Initial Configuration for NGINX**
     - Create the *compose file* `docker-compose.yml` in the path described below via the terminal:
 
       ```bash
