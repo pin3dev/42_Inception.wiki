@@ -72,3 +72,7 @@
           > - The command will display a lot of information. Look for the lines below to see connection details:  
              Protocol  : TLSv1.3  
              Cipher    : TLS_AES_256_GCM_SHA384  
+
+
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Refinement)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Internal-Ports-%26-Network)
