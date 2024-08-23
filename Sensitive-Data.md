@@ -85,7 +85,7 @@
       mysqld
       ```
 
-    > 👉🏼 At this point, the `/conf/init.sql` file that existed earlier can be deleted.
+      > 👉🏼 At this point, the `/conf/init.sql` file that existed earlier can be deleted.
 
     - Remove the line that copied the init.sql file to the specified path inside the container in the ***Dockerfile*** for MariaDB, as shown below:
 
