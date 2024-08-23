@@ -128,9 +128,7 @@
           driver: bridge
       ```
 
-    > 👉🏼 The directory structure defined as the device in the volume configuration must already exist to start the volumes correctly.
-
-
+      > 👉🏼 The directory structure defined as the device in the volume configuration must already exist to start the volumes correctly.
 
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Dependencies)  
    [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Domain)
