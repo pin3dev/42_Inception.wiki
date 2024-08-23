@@ -16,4 +16,7 @@
       > - `docker network rm <network_name>`: Removes the specified network.
       > - `docker network inspect <network_name>`: Displays details about the network.
       > - `docker network prune`: Removes ALL obsolete/unused networks.
-      > - `docker exec -it <container_name> <command>`: Executes the specified command within the running container without needing to access the container.
+      > - `docker exec -it <container_name> <command>`: Executes the specified command within the running container without needing to access the container.  
+
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Integration-Nginx-%26-PHP-FPM)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Mariadb) 
