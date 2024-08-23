@@ -11,7 +11,7 @@
 ### Network Isolation and Docker Networking
 
 > Network isolation is a critical aspect of this project. Docker creates its own network layer, allowing containers to communicate with each other while keeping them isolated from the host's network and other Docker networks.  
-> In the Inception project, Docker Compose is used to create and manage this isolated network. By default, Docker Compose will create a bridge network where all your containers can communicate internally using service names, without exposing those services directly to the host machine's network.
+> In the Inception project, Docker Compose is used to create and manage this isolated network. Docker Compose need to create a bridge network where all your containers can communicate internally using service names, without exposing those services directly to the host machine's network.
 
 ### How Network Requests Work
 
