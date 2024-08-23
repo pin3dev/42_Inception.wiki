@@ -6,5 +6,5 @@
     - [[Host]]
     - [[Dockers]]
       - [[Nginx]]
-      - [Wordpress](Dockers#wordpress)
+      - [[PHP-FPM]]
       - [Mariadb](Dockers#mariadb)
