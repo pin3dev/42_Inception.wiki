@@ -137,10 +137,9 @@
       <?php phpinfo(); ?>
       ```
 
-      > 👉🏼 For the test to work, clear all created Docker images and recreate them from the updated Dockerfile and docker-compose file configurations. Below are reminders for Docker and Docker compose commands:
+      > 👉🏼 For the test to work, clear all created Docker images and recreate them from the updated Dockerfile and docker-compose file configurations. 
 
     - Enter the URL `http://127.0.0.1/` in your preferred browser to test the volume and its sharing with NGINX and PHP.
-
 
       > 👉🏼 Upon confirming the address with ENTER, the browser is expected to display a default page with PHP-FPM information. Since the `.php` file will be prioritized by NGINX over `.html`, you can also test this priority by deleting the `index.php` file from the `.web/` directory and reloading the browser. If it now displays the content of `index.html`, everything is configured correctly.
     </aside>
