@@ -1,5 +1,3 @@
-# Tutorial
-
 ## Create & Configure VM
 
 - **Download the Ubuntu OS image**
@@ -187,3 +185,6 @@ This is necessary for copying text from the physical machine to the virtual mach
         ```bash
         docker-compose --version
         ```
+Now that the host has been created, we can access it and start building our project.
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Tutorial)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Dockers)  
