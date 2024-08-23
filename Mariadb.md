@@ -102,4 +102,4 @@
       > 👉🏼 At this stage, you can test the functionality of the containers by rebuilding the images and starting them all. Finally, you can enter the MariaDB container with the `docker exec -it mariadb /bin/bash` command and enter the MariaDB CLI through the `mysql -u root -p` command to navigate the data and verify the creation of the database and tables.
 
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Integration-Nginx-%26-PHP-FPM)  
-   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/) 
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Wordpress) 
