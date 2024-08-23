@@ -47,75 +47,60 @@
 ## Wordpress
 
 - **Initial Configuration for PHP-FPM (FastCGI) Container**
-    - Create the *Docker image configuration file* ***Dockerfile*** for WordPress in the path described below via the terminal, considering the current directory as the parent of `rootInception`:
+    - Create the _docker image configuration file_ `Dockerfile` for WordPress container in the path described below via the terminal:
 
-    ```bash
-    mkdir -p rootInception/srcs/requirements/wordpress/Dockerfile
-    ```
-    - Fill in the ***Dockerfile*** for WordPress so that it can configure a Docker image that will be executed later as shown below:
+      ```bash
+      mkdir -p rootInception/srcs/requirements/wordpress/Dockerfile
+      ```
+    - Fill in the `Dockerfile` for WordPress so that it can configure a docker image that will be executed later as shown below:
 
-    ```dockerfile
-    FROM debian:bullseye
-    RUN apt update && apt upgrade -y && apt install -y php-fpm vim
-    ENTRYPOINT ["tail", "-f", "/dev/null"]
-    ```
+      ```dockerfile
+      FROM debian:bullseye
+      RUN apt update && apt upgrade -y && apt install -y php-fpm vim
+      ENTRYPOINT ["tail", "-f", "/dev/null"]
+      ```
 
-    <aside>
-    👉🏼 The final `tail -f` command will be used only initially while we build the machine, and it will be discarded later according to future modifications since this command is prohibited by the project requirements.
-    </aside>
+      > 👉🏼 The final `tail -f` command will be used only initially while we build the machine, and it will be discarded later according to future modifications since this command is prohibited by the project requirements.
 
-    <aside>
-    👉🏼 PHP-FPM is a FastCGI, meaning it is responsible for executing `.php` files and transforming the output of these files into HTML pages in response to a request made to them by a server, such as NGINX.
-    </aside>
+      > 👉🏼 PHP-FPM is a FastCGI, meaning it is responsible for executing `.php` files and transforming the output of these files into HTML pages in response to a request made to them by a server, such as NGINX.
 
-    - Update the ***docker-compose.yml*** file by adding a service for WordPress, so that when executed, it can compose the WordPress container as well, as shown below:
+    - Update the `docker-compose.yml` file by adding a service for WordPress, so that when executed, it can compose the WordPress container as well, as shown below:
 
-    ```yaml
-    version: "3.8"
+      ```yaml
+      version: "3.8"
     
-    services:
-      nginx:
-        build: requirements/nginx/.
-        container_name: nginx
-        ports:
-          - "80:80"
-      wordpress:
-        build: requirements/wordpress/.
-        container_name: wordpress
-    ```
+      services:
+        nginx:
+          build: requirements/nginx/.
+          container_name: nginx
+          ports:
+            - "80:80"
+        wordpress:
+          build: requirements/wordpress/.
+          container_name: wordpress
+      ```
 
-    <aside>
-    👉🏼 These are the minimum configurations for PHP-FPM to run inside the container. We now need to start the WordPress container, enter it, and copy the content of some default files created during the PHP-FPM installation in the system, which should be modified for the project's functionality.
-    </aside>
+      > 👉🏼 These are the minimum configurations for PHP-FPM to run inside the container. We now need to start the WordPress container, enter it, and copy the content of some default files created during the PHP-FPM installation in the system, which should be modified for the project's functionality.
 
-    <aside>
-    👉🏼 This file copying step can be done in two ways: automatically or manually. I will proceed with the automatic mode, but if it becomes difficult to understand how everything works, I suggest doing it manually.
+      > 👉🏼 This file copying step can be done in two ways: automatically or manually. I will proceed with the automatic mode, but if it becomes difficult to understand how everything works, I suggest doing it manually.
     
     [#2 Manual Mode: Entering the Container](Tutorial%20bffd43eb6fe24ff8ab757896313b0c02/#2%20Manual%20Mode%20Entering%20the%20Container%202e0db8ea3299498d8e0e618f822f1860.md)
-    </aside>
 
 - **#1 Automatic Mode: Configuration File Copies from the Host**
     - Execute the copy command via the container manager compose, to copy the default file from the WordPress container to the host, as described below:
 
-    ```bash
-    docker cp wordpress:/etc/php/7.4/fpm/pool.d/www.conf ./srcs/requirements/wordpress/conf/.
-    docker cp nginx:/etc/nginx/sites-available/default ./srcs/requirements/nginx/conf/.
-    ```
+      ```bash
+      docker cp wordpress:/etc/php/7.4/fpm/pool.d/www.conf ./srcs/requirements/wordpress/conf/.
+      docker cp nginx:/etc/nginx/sites-available/default ./srcs/requirements/nginx/conf/.
+      ```
 
-    <aside>
-    👉🏼 Rename the copied `default` file to `nginx.conf`.
-    </aside>
+      > 👉🏼 Rename the copied `default` file to `nginx.conf`.
 
-    <aside>
-    👉🏼 The command above will only work if the `wordpress` and `nginx` containers are running.
-    </aside>
+      > 👉🏼 The command above will only work if the `wordpress` and `nginx` containers are running.
 
-    <aside>
-    👉🏼 The execution of this command follows the structure below:
+      > 👉🏼 The execution of this command follows the structure below:
 
-    <aside>
-    ‼️ `docker cp` `<container_name>` `:` `<original_file_path>` `<copy_file_path>`.
-    </aside>
+      > ‼️ `docker cp` `<container_name>` `:` `<original_file_path>` `<copy_file_path>`.
 
     - To check the names of the running containers for WordPress, execute the `docker ps` command in the terminal, and a list of containers will appear. In the `NAMES` section, you will see the names of the running containers.
         - If for some reason your containers started without a predefined name, a random name will be assigned to them. Below are tips on how to identify each container (in this case, for the tutorial):
