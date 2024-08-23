@@ -7,5 +7,5 @@
     - [[Dockers]]
       - [[Nginx]]
       - [[PHP-FPM]]
-        - [[Service Integration Part 1]]
+        - [[Integration Nginx & PHP-FPM]]
       - [Mariadb](Dockers#mariadb)
