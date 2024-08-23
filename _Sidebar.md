@@ -14,7 +14,6 @@
         - [[External Port]]
         - [[Internal Ports & Network]]
         - [[Dependencies]]
-        - [[DB Volume]]
         - [[Volumes]]
         - [[Domain]]
         - [[Sensitive Data]]
