@@ -38,7 +38,7 @@
    > > - After WordPress, with the help of PHP, has fully processed the request and possibly retrieved data from MariaDB, it sends the generated content (such as an HTML page) back to the Nginx container.
    > > - **Nginx then forwards this response through the Docker network, back to the host VM, and finally out to the client’s browser.**
 
-### Summary of the Flow:
+### 🔂 Summary of the Flow:
 
 - **Request**: Client → Host VM (port 443) → Nginx (Docker container) → WordPress (Docker container) → PHP processes → MariaDB (Docker container).
 - **Response**: MariaDB → PHP (WordPress) → Nginx → Host VM → Client.
