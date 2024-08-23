@@ -6,7 +6,7 @@
       ```bash
       mkdir -p rootInception/srcs/requirements/mariadb/Dockerfile
       ```
-    - Update the `docker-compose.yml `file by adding a service for MariaDB so that when executed, it can compose the MariaDB container as well, as shown below:
+    - Update the `docker-compose.yml` file by adding a service for MariaDB so that when executed, it can compose the MariaDB container as well, as shown below:
 
       ```yaml
       version: "3.8"
