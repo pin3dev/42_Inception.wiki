@@ -5,6 +5,6 @@
   - [[Tutorial]]
     - [[Host]]
     - [[Dockers]]
-      - [Nginx](Dockers#nginx)
+      - [[Nginx]]
       - [Wordpress](Dockers#wordpress)
       - [Mariadb](Dockers#mariadb)
