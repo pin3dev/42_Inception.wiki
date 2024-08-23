@@ -38,7 +38,7 @@
 
       > 👉🏼 This file copying step can be done in two ways: automatically or manually. I will proceed with the automatic mode, but if it becomes difficult to understand how everything works, I suggest doing it manually.
     
-    [Manual Mode: Entering the Container](Tutorial%20bffd43eb6fe24ff8ab757896313b0c02/#2%20Manual%20Mode%20Entering%20the%20Container%202e0db8ea3299498d8e0e618f822f1860.md)
+    [Manual Mode: Entering the Container]()
   
   
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Nginx)  
