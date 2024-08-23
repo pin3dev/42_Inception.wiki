@@ -43,6 +43,10 @@
 - **Request**: Client → Host VM (port 443) → Nginx (Docker container) → WordPress (Docker container) → PHP processes → MariaDB (Docker container).
 - **Response**: MariaDB → PHP (WordPress) → Nginx → Host VM → Client.
 
+<p align="center">
+  <img src="https://github.com/pin3dev/42_Cursus/blob/474160c4eb47d0f801339f7d2578f8b8882b816a/assets/Inception/Tutorial/Inception_Flow.gif" width="600" height="600" />
+</p>
+
 ### Docker Network Isolation:
 
 > All internal communication between containers happens within Docker's isolated network. Containers can only access each other via their internal Docker-assigned IPs or by service names defined in Docker Compose.  
