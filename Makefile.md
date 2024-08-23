@@ -43,9 +43,9 @@
       up:
 	      docker-compose up -d
       ```
-      >  After this step is completed, the remaining commands are optional and can be used as needed to suit your specific requirements.  
+      > 👉🏼 After this step is completed, the remaining commands are optional and can be used as needed to suit your specific requirements.  
 
-      > Below is a short list of Docker Compose commands that can be added to the Makefile:
+      > 👉🏼 Below is a short list of Docker Compose commands that can be added to the Makefile:
       > - `docker compose up <docker_image_name>`: Runs the container from the specified image.
       > - `docker compose build <docker_image_name>`: Runs the docker-compose.yml and builds Docker images.
       > - `docker compose up --build`: Executes the build and up commands sequentially, building and starting all containers described in the docker-compose.yml file.
