@@ -41,5 +41,5 @@
     [Manual Mode: Entering the Container](Tutorial%20bffd43eb6fe24ff8ab757896313b0c02/#2%20Manual%20Mode%20Entering%20the%20Container%202e0db8ea3299498d8e0e618f822f1860.md)
   
   
-   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Dockers)  
-   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/PHP-FPM) 
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Nginx)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/) 
