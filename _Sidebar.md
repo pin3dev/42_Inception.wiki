@@ -12,7 +12,7 @@
       - [[Wordpress]]
       - [[Refinement]]
         - [[External Port]]
-        - [[Internal Ports and Network]]
+        - [[Internal Ports & Network]]
         - [[Dependencies]]
         - [[DB Volume]]
         - [[Volumes]]
