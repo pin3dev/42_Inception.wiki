@@ -70,7 +70,5 @@
       > - `docker exec -it nginx nginx -s reload` or `docker-compose restart nginx`: Restarts the NGINX service to apply the configuration file modification changes directly or via Docker compose.
       > - `openssl s_client -connect [localhost:443](http://localhost:443)` or `openssl s_client -connect <your_domain>[:443](http://localhost:443)`: Exposes certificate details and supported protocols for the connection made.
           > - The command will display a lot of information. Look for the lines below to see connection details:  
-          ``` 
-          > Protocol  : TLSv1.3
-          > Cipher    : TLS_AES_256_GCM_SHA384
-          ```
+             Protocol  : TLSv1.3  
+             Cipher    : TLS_AES_256_GCM_SHA384  
