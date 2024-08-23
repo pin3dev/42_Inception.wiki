@@ -18,5 +18,10 @@
       > - `docker network prune`: Removes ALL obsolete/unused networks.
       > - `docker exec -it <container_name> <command>`: Executes the specified command within the running container without needing to access the container.  
 
+      > - `SHOW DATABASES;`: Displays all databases currently existing.
+      > - `USE <database_name>`: Accesses the specified database in the CLI.
+      > - `SHOW TABLES;`: Displays all tables that make up the currently accessed database.
+      > - `DESCRIBE <table_name>;`: Displays all items in the specified table.
+
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Integration-Nginx-%26-PHP-FPM)  
    [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Mariadb) 
