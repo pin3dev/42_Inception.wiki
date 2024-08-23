@@ -1,4 +1,4 @@
-## Mariadb
+## Mariadb Docker
 
 - **Initial Configuration for MariaDB Container**
     - Create the _Docker image configuration file_ `Dockerfile` for MariaDB in the path described below via the terminal:
@@ -41,7 +41,7 @@
 
       > 👉🏼 These are the minimum configurations for MariaDB to run inside the container. We now need to start the MariaDB container, enter it, and copy the content of some default files created during the MariaDB installation in the system, which should be modified for the project's functionality.
 
-    ## Testing initial config to Mariadb
+    ### Testing initial config to Mariadb
     - Execute the command that will create and start the containers, as described below, via the terminal:
 
       ```bash
