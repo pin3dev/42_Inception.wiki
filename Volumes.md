@@ -69,9 +69,6 @@
       ENTRYPOINT ["./mariadb-run.sh"]
       ```
 
-   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Dependencies)  
-   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Volumes)
-
 - **Configuration Refinement (Rename Volumes)**
     - Change the volume directories to the one specified in the project requirements with the `home/login/data` structure and add the volume configuration in the ***docker-compose.yml*** file, as shown below:
 
