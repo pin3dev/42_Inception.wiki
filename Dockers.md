@@ -115,54 +115,52 @@
 - **Customize NGINX Configuration**
     - Uncomment the configuration in the `default(nginx.conf)` file copied from the NGINX container that allows NGINX to pass `.php` scripts to FastCGI:
 
-    ```nginx
-    location ~ \.php$ { #Line to be uncommented
-        include snippets/fastcgi-php.conf; #Line to be uncommented
-        fastcgi_pass 127.0.0.1:9000;   #Line to be uncommented
-    } #Line to be uncommented
-    ```
+      ```nginx
+      location ~ \.php$ { #Line to be uncommented
+          include snippets/fastcgi-php.conf; #Line to be uncommented
+          fastcgi_pass 127.0.0.1:9000;   #Line to be uncommented
+      } #Line to be uncommented
+      ```
 
     - Replace the unix socket configured by default in the `default(nginx.conf)` file copied from the NGINX container with the TCP socket of the WordPress container on port 9000:
 
-    ```nginx
-    fastcgi_pass 127.0.0.1:9000;   #Original line
-    fastcgi_pass wordpress:9000;   #Replaced line
-    ```
+      ```nginx
+      fastcgi_pass 127.0.0.1:9000;   #Original line
+      fastcgi_pass wordpress:9000;   #Replaced line
+      ```
 
     - Add to the `default(nginx.conf)` file copied from the NGINX container, so that the NGINX server can consider `.php` files:
 
-    ```nginx
-    index index.html index.htm index.nginx-debian.html; #Original line
-    index index.php index.html index.htm index.nginx-debian.html; #Line with addition
-    ```
+      ```nginx
+      index index.html index.htm index.nginx-debian.html; #Original line
+      index index.php index.html index.htm index.nginx-debian.html; #Line with addition
+      ```
 
     - Add to the `Dockerfile` of NGINX the command to copy the modified `nginx.conf` configuration file into the `/etc/nginx/sites-available/` directory in the NGINX container, replacing the default file:
 
-    ```dockerfile
-    FROM debian:bullseye 
-    RUN apt update && apt upgrade -y && apt install -y nginx
-    COPY conf/nginx.conf /etc/nginx/sites-available/default #Added line
-    ENTRYPOINT ["nginx", "-g", "daemon off;"]
-    ```
+      ```dockerfile
+      FROM debian:bullseye 
+      RUN apt update && apt upgrade -y && apt install -y nginx
+      COPY conf/nginx.conf /etc/nginx/sites-available/default #Added line
+      ENTRYPOINT ["nginx", "-g", "daemon off;"]
+      ```
 - **Customize PHP-FPM Configuration**
 
     - Replace the socket where the PHP-FPM backend will listen in the `www.conf` file copied from the WordPress container so that PHP-FPM accepts requests from FastCGI on the localhost of the WordPress container on port 9000:
 
-    ```nginx
-    listen = /run/php/php7.4-fpm.sock #Original file line
-    listen = wordpress:9000 #Replaced file line
-    ```
+      ```nginx
+      listen = /run/php/php7.4-fpm.sock #Original file line
+      listen = wordpress:9000 #Replaced file line
+      ```
 
     - Add the command to create the `/run/php` directory, used by the PHP-FPM backend to store temporary and state files necessary for its proper functioning, and the command to change the ownership of the directory to `www-data`, the default user used by PHP-FPM in the ***Dockerfile*** of WordPress:
 
-    ```dockerfile
-    FROM debian:bullseye
-    RUN apt update && apt upgrade -y && apt install -y php7.4-fpm 
-    RUN mkdir -p /run/php && chown -R www-data:www-data /run/php #Added line
-    ENTRYPOINT ["
-
-tail", "-f", "/dev/null"]
-    ```
+      ```dockerfile
+      FROM debian:bullseye
+      RUN apt update && apt upgrade -y && apt install -y php7.4-fpm 
+      RUN mkdir -p /run/php && chown -R www-data:www-data /run/php #Added line
+      ENTRYPOINT ["tail", "-f", "/dev/null"]
+      ```
 
     <aside>
     👉🏼 The temporary files created by PHP-FPM and stored in the `/run/php` directory can include:
