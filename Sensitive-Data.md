@@ -207,9 +207,9 @@
       ENTRYPOINT ["nginx", "-g", "daemon off;"]
       ```
 
-      > After these steps have been finalised, the only task left is to create the directories for storing the permanent volumes, a process that must be automated during Makefile execution. 
+      > 👉🏼 After these steps have been finalised, the only task left is to create the directories for storing the permanent volumes, a process that must be automated during Makefile execution. 
 
-      > It will also be necessary to create the `.env` file to store the environment variables, ensuring that the project can be run autonomously.
+      > 👉🏼 It will also be necessary to create the `.env` file to store the environment variables, ensuring that the project can be run autonomously.
 
    [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Domain)  
    [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Makefile)
