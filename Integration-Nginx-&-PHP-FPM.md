@@ -44,8 +44,8 @@
     - Add to the `default(nginx.conf)` file copied from the NGINX container, so that the NGINX server can consider `.php` files:
 
       ```nginx
-      index index.html index.htm index.nginx-debian.html; #Original line
-      index index.php index.html index.htm index.nginx-debian.html; #Line with addition
+      index index.html index.htm index.nginx-debian.html;   #Original line
+      index index.php index.html index.htm index.nginx-debian.html;   #Line with addition
       ```
 
     - Add to the `Dockerfile` of NGINX the command to copy the modified `nginx.conf` configuration file into the `/etc/nginx/sites-available/` directory in the NGINX container, replacing the default file:
@@ -53,7 +53,7 @@
       ```dockerfile
       FROM debian:bullseye 
       RUN apt update && apt upgrade -y && apt install -y nginx
-      COPY conf/nginx.conf /etc/nginx/sites-available/default #Added line
+      COPY conf/nginx.conf /etc/nginx/sites-available/default   #Added line
       ENTRYPOINT ["nginx", "-g", "daemon off;"]
       ```
 - **Customize PHP-FPM Configuration**
@@ -61,8 +61,8 @@
     - Replace the socket where the PHP-FPM backend will listen in the `www.conf` file copied from the WordPress container so that PHP-FPM accepts requests from FastCGI on the localhost of the WordPress container on port 9000:
 
       ```nginx
-      listen = /run/php/php7.4-fpm.sock #Original file line
-      listen = wordpress:9000 #Replaced file line
+      listen = /run/php/php7.4-fpm.sock   #Original file line
+      listen = wordpress:9000   #Replaced file line
       ```
 
     - Add the command to create the `/run/php` directory, used by the PHP-FPM backend to store temporary and state files necessary for its proper functioning, and the command to change the ownership of the directory to `www-data`, the default user used by PHP-FPM in the ***Dockerfile*** of WordPress:
@@ -70,7 +70,7 @@
       ```dockerfile
       FROM debian:bullseye
       RUN apt update && apt upgrade -y && apt install -y php7.4-fpm 
-      RUN mkdir -p /run/php && chown -R www-data:www-data /run/php #Added line
+      RUN mkdir -p /run/php && chown -R www-data:www-data /run/php   #Added line
       ENTRYPOINT ["tail", "-f", "/dev/null"]
       ```
 
@@ -79,7 +79,7 @@
       > 1. `/run/php/php-fpm.pid`: This file contains the Process ID (PID) of the main PHP-FPM process. It is used to monitor and manage the running PHP-FPM process.
       > 2. `/run/php/php7.4-fpm.sock`: If PHP-FPM is configured to use Unix sockets instead of TCP ports, the socket will be created in this directory. Unix sockets are used for efficient communication between PHP-FPM and web servers like NGINX or Apache.
 
-    - Add the command to copy the modified `www.conf` configuration file into the `/etc/php/7.4/fpm/pool.d/` directory in the WordPress container to replace the original file with the customized one in the ***Dockerfile*** of WordPress:
+    - Add the command to copy the modified `www.conf` configuration file into the `/etc/php/7.4/fpm/pool.d/` directory in the WordPress container to replace the original file with the customized one in the `Dockerfile` of WordPress:
 
       ```dockerfile
       FROM debian:bullseye
