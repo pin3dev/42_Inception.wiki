@@ -1,6 +1,6 @@
 ## Mariadb Docker
 
-- **Initial Configuration for MariaDB Container**
+- **Initial Configuration for MariaDB**
     - Create the _Docker image configuration file_ `Dockerfile` for MariaDB in the path described below via the terminal:
 
       ```bash
