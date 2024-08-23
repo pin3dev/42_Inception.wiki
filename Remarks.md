@@ -53,3 +53,6 @@
 Only specific ports (like 443 for HTTPS) are exposed to the host VM, ensuring that services within Docker containers are not directly accessible from the outside unless explicitly configured.
 
 This architecture ensures that your services are securely isolated, can communicate effectively within their own network, and are accessible from outside in a controlled and secure manner.
+
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Problem)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Tutorial) 
