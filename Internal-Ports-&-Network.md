@@ -67,13 +67,14 @@
 
       > 👉🏼 At this stage, you can test the host connection functionality on defined ports by rebuilding the images and starting all the containers. Then, run the port tests provided in the repository readme.
 
-    - Add the definition to automatically restart the container in case of execution failure in the ***docker-compose.yml*** file, as shown below:
+    - Add the definition to automatically restart the container in case of execution failure, and a name followed by the version to be given to each server's docker image, in the `docker-compose.yml` file, as shown below:
 
       ```yaml
       version: "3.8"
     
       services:
         nginx:
+          image: nginx:v1.0
           build: requirements/nginx/.
           container_name: nginx
           restart: on-failure
@@ -84,6 +85,7 @@
           volumes:
             - .web:/var/www/html
         wordpress:
+          image: wordpress:v1.0
           build: requirements/wordpress/.
           container_name: wordpress
           restart: on-failure
@@ -94,6 +96,7 @@
           volumes:
             - .web:/var/www/html
         mariadb:
+          image: mariadb:v1.0
           build: requirements/mariadb/.
           container_name: mariadb
           restart: on-failure
