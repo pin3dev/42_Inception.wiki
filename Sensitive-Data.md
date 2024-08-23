@@ -1,4 +1,4 @@
-- **Configuration Refinement (Env File and Sensitive Data)**
+- **Configuration Refinement (Sensitive Data)**
 
     > 👉🏼 The YAML file of Docker compose automatically loads the values from the `.env` file if it is in the same directory as the `.yml` file. These values/variables can be passed to the Dockerfiles called by the YAML as arguments or as environment variables. For environment variables, all values from the `.env` file can be passed at once or one by one.
 
