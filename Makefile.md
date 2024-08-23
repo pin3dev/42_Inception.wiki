@@ -23,5 +23,5 @@
       > - `SHOW TABLES;`: Displays all tables that make up the currently accessed database.
       > - `DESCRIBE <table_name>;`: Displays all items in the specified table.
 
-   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Integration-Nginx-%26-PHP-FPM)  
-   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Mariadb) 
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/Sensitive-Data)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/.env) 
