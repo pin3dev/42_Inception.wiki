@@ -59,8 +59,6 @@
 
       > 👉🏼 The command above will only work if the `mariadb` container is running. After copying the file to the host, you can pause the container, delete it, and remove the created image.
 
-    - Find a way to automatically remove comments from the `50-server.cnf` file.
-
 - **Customize MariaDB Configuration**
     - Uncomment/Change the security and permission settings in the `50-server.cnf` file copied from the MariaDB container that specify that MariaDB should run as the `root` user in the system:
 
