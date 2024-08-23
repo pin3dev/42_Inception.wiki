@@ -84,9 +84,11 @@
 
       > 👉🏼 This file copying step can be done in two ways: automatically or manually. I will proceed with the automatic mode, but if it becomes difficult to understand how everything works, I suggest doing it manually.
     
-    [#2 Manual Mode: Entering the Container](Tutorial%20bffd43eb6fe24ff8ab757896313b0c02/#2%20Manual%20Mode%20Entering%20the%20Container%202e0db8ea3299498d8e0e618f822f1860.md)
+    [Manual Mode: Entering the Container](Tutorial%20bffd43eb6fe24ff8ab757896313b0c02/#2%20Manual%20Mode%20Entering%20the%20Container%202e0db8ea3299498d8e0e618f822f1860.md)
 
-- **#1 Automatic Mode: Configuration File Copies from the Host**
+## Nginx and Wordpress Containers integration  
+
+- **Configuration File Copies from the Host** (Automatic Mode)
     - Execute the copy command via the container manager compose, to copy the default file from the WordPress container to the host, as described below:
 
       ```bash
@@ -102,16 +104,15 @@
 
       > ‼️ `docker cp` `<container_name>` `:` `<original_file_path>` `<copy_file_path>`.
 
-    - To check the names of the running containers for WordPress, execute the `docker ps` command in the terminal, and a list of containers will appear. In the `NAMES` section, you will see the names of the running containers.
-        - If for some reason your containers started without a predefined name, a random name will be assigned to them. Below are tips on how to identify each container (in this case, for the tutorial):
-            1. wordpress: the container where the `COMMAND` section is `"tail -f /dev/null"` will be the WordPress container.
-            2. nginx: the container where the `COMMAND` section is `"nginx -g daemon; "` will be the NGINX container.
-    - Pay attention to the WordPress version, as it may change according to the installation made when creating the Docker image with the Dockerfile:
-        - docker cp wordpress:/etc/php/`version`/fpm/pool.d/www.conf
-    - Be mindful of the path where the `<copy_file>` will be stored; it should be considered starting from the `/rootInception` directory.
-    </aside>
+      > - To check the names of the running containers for WordPress, execute the `docker ps` command in the terminal, and a list of containers will appear. In the `NAMES` section, you will see the names of the running containers.
+      > - If for some reason your containers started without a predefined name, a random name will be assigned to them. Below are tips on how to identify each container (in this case, for the tutorial):  
+              1. wordpress: the container where the `COMMAND` section is `"tail -f /dev/null"` will be the WordPress container.  
+              2. nginx: the container where the `COMMAND` section is `"nginx -g daemon; "` will be the NGINX container.  
+      > - Pay attention to the php-fpm version, as it may change according to the installation made when creating the docker image with the Dockerfile:
+        >  - docker cp wordpress:/etc/php/`version`/fpm/pool.d/www.conf
+      > - Be mindful of the path where the `<copy_file>` will be stored; it should be considered starting from the `/rootInception` directory.
 
-- **Customize PHP-FPM (FastCGI) and NGINX Configuration**
+- **Customize NGINX Configuration**
     - Uncomment the configuration in the `default(nginx.conf)` file copied from the NGINX container that allows NGINX to pass `.php` scripts to FastCGI:
 
     ```nginx
@@ -128,20 +129,6 @@
     fastcgi_pass wordpress:9000;   #Replaced line
     ```
 
-    - Replace the `fastcgi-php.conf` configuration file in the `default(nginx.conf)` file copied from the NGINX container, which typically requires more specific configurations, with the more generic `fastcgi_params` file that works with most FastCGI setups:
-
-    ```nginx
-    include snippets/fastcgi-php.conf;   #Original line
-    include fastcgi_params;   #Replaced line
-    ```
-
-    - Add the default index definitions to be used when serving directories, and the full path of the PHP script that PHP-FPM should execute in the `default(nginx.conf)` file copied from the NGINX container:
-
-    ```nginx
-    fastcgi_index index.php; #Default index definition
-    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; #Path definition
-    ```
-
     - Add to the `default(nginx.conf)` file copied from the NGINX container, so that the NGINX server can consider `.php` files:
 
     ```nginx
@@ -149,7 +136,7 @@
     index index.php index.html index.htm index.nginx-debian.html; #Line with addition
     ```
 
-    - Add to the ***Dockerfile*** of NGINX the command to copy the modified `nginx.conf` configuration file into the `/etc/nginx/sites-available/` directory in the NGINX container, replacing the default file:
+    - Add to the `Dockerfile` of NGINX the command to copy the modified `nginx.conf` configuration file into the `/etc/nginx/sites-available/` directory in the NGINX container, replacing the default file:
 
     ```dockerfile
     FROM debian:bullseye 
@@ -157,8 +144,8 @@
     COPY conf/nginx.conf /etc/nginx/sites-available/default #Added line
     ENTRYPOINT ["nginx", "-g", "daemon off;"]
     ```
+- **Customize PHP-FPM Configuration**
 
-    - Find a way to automatically remove comments from the `www.conf` file.
     - Replace the socket where the PHP-FPM backend will listen in the `www.conf` file copied from the WordPress container so that PHP-FPM accepts requests from FastCGI on the localhost of the WordPress container on port 9000:
 
     ```nginx
