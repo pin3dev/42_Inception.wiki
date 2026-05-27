@@ -1,6 +1,8 @@
 ## Nginx and Wordpress Dockers
 
 - **Configuration File Copies from the Host** (Automatic Mode)
+    > ⚠️ If you already completed the configuration file copy using the [Manual Mode](https://github.com/pin3dev/42_Inception/wiki/Manual-Mode), you can skip this step and continue to the "Customize NGINX Configuration" step. 
+    
     - Execute the copy command via the container manager compose, to copy the default file from the WordPress container to the host, as described below:
 
       ```bash
