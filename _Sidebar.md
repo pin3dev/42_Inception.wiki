@@ -8,6 +8,7 @@
       - [[Nginx]]
       - [[PHP-FPM]]
         - [[Integration Nginx & PHP-FPM]]
+          - [[Manual Mode]]
       - [[Mariadb]]
       - [[Wordpress]]
       - [[Refinement]]
