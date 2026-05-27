@@ -60,12 +60,12 @@
     ```bash
     ./srcs/requirements/nginx/conf/
     ```
- 
+  
     7. Create a new `nginx.conf` file, paste the copied content using `Ctrl` + `Shift` + `V`, and save the file inside the directory above.  
    
-
-      > 👉🏼 The steps above will only work if the `wordpress` and `nginx` containers are running.
  
+      > 👉🏼 The steps above will only work if the `wordpress` and `nginx` containers are running.  
+  
       > - To check the names of the running containers for WordPress, execute the `docker ps` command in the terminal, and a list of containers will appear. In the `NAMES` section, you will see the names of the running containers.
       > - If for some reason your containers started without a predefined name, a random name will be assigned to them. Below are tips on how to identify each container (in this case, for the tutorial):  
               1. wordpress: the container where the `COMMAND` section is `"tail -f /dev/null"` will be the WordPress container.  
@@ -73,3 +73,8 @@
       > - Pay attention to the php-fpm version, as it may change according to the installation made when creating the docker image with the Dockerfile:
         >  - docker cp wordpress:/etc/php/`version`/fpm/pool.d/www.conf
       > - Be mindful of the path where the `<copy_file>` will be stored; it should be considered starting from the `/rootInception` directory.
+
+  * After completing this step, you can ignore the `Configuration File Copies from the Host (Automatic Mode)` section and continue directly to the `Customize NGINX Configuration` step.  
+ 
+   [⏮️ *Previous*](https://github.com/pin3dev/42_Inception/wiki/PHP-FPM)  
+   [*Next* ⏭️](https://github.com/pin3dev/42_Inception/wiki/Integration-Nginx-%26-PHP-FPM) 
